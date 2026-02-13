@@ -1,4 +1,5 @@
 async function init() {
+	await fetchFaviconPreference();
 	await fetchHourFormat();
 	document.querySelector('.nap-room').onkeyup = e => {if (e.which === 13) openExtensionTab('/html/nap-room.html')}
 	document.querySelector('.nap-room').addEventListener('click', _ => openExtensionTab('/html/nap-room.html'), {once:true});

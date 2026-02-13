@@ -1,9 +1,25 @@
 var colours = (typeof window !== 'undefined' && window.gradientSteps) ? gradientSteps('#F3B845', '#DF4E76', 100) : [];
+var FETCH_FAVICONS = true;
 function getBrowser() {
 	if (typeof navigator === 'undefined' || typeof document === 'undefined') return 'chrome';
 	if (!!navigator.userAgent.match(/safari/i) && !navigator.userAgent.match(/chrome/i) && typeof document.body.style.webkitFilter !== 'undefined') return 'safari';
 	if (!!window.sidebar) return 'firefox';
 	return 'chrome';
+}
+async function fetchFaviconPreference() {
+	try {
+		var value = await getOptions('fetchFavicons');
+		FETCH_FAVICONS = value !== 'off';
+	} catch (e) {}
+	return FETCH_FAVICONS;
+}
+if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.onChanged) {
+	chrome.storage.onChanged.addListener(changes => {
+		if (!changes || !changes.snoozedOptions || !changes.snoozedOptions.newValue) return;
+		var next = changes.snoozedOptions.newValue.fetchFavicons;
+		if (next === undefined) return;
+		FETCH_FAVICONS = next !== 'off';
+	});
 }
 /*	ASYNCHRONOUS FUNCTIONS	*/
 /*	GET 	*/
@@ -574,10 +590,12 @@ async function calculateNextSnoozeTime(data) {
 
 /* END ASYNC FUNCTIONS */
 var getFaviconUrl = url => {
+	if (!FETCH_FAVICONS) return '../icons/unknown.png';
+	if (!url || typeof url !== 'string') return '../icons/unknown.png';
 	if (url.indexOf('file://') === 0) return '../icons/file.svg'
-	// return `https://icons.duckduckgo.com/ip3/${getHostname(url)}.ico`
-	// return `https://www.google.com/s2/favicons?sz=64&domain_url=${getHostname(url)}`;
-	return `https://besticon.herokuapp.com/icon?url=${getHostname(url)}&size=32..48..64&fallback_icon_color=${getColorForUrl(getHostname(url)).replace('#', '')}`;
+	var hostname = getHostname(url);
+	if (!hostname) return '../icons/unknown.png';
+	return `https://icons.duckduckgo.com/ip3/${hostname}.ico`;
 }
 var getColorForUrl = (url = 'snoozz.me') => colours[url.split('').map(c => c.charCodeAt(0)).reduce((a, b) => a + b) % 100];
 
@@ -778,6 +796,7 @@ const DEFAULT_OPTIONS = {
 	icons: 'human',
 	theme: 'light',
 	notifications: 'on',
+	fetchFavicons: 'on',
 	warnWindowSnooze: 'off',
 	autoClosePopup: 'on',
 	history: 30,
@@ -869,6 +888,7 @@ var upgradeSettings = settings => {
 	}
 	settings.choiceSettings = choiceSettings;
 	settings.choiceOrder = Array.isArray(settings.choiceOrder) ? normalizeChoiceOrder(settings.choiceOrder, false) : cloneChoiceOrderDefaults();
+	if (!['on', 'off'].includes(settings.fetchFavicons)) settings.fetchFavicons = 'on';
 	if (!['on', 'off'].includes(settings.warnWindowSnooze)) settings.warnWindowSnooze = 'off';
 	if (!['on', 'off'].includes(settings.autoClosePopup)) settings.autoClosePopup = 'on';
 	if (settings.closeDelay === 1) settings.closeDelay = 0;

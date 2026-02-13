@@ -6,6 +6,7 @@ async function init() {
 	iconTheme = await getOptions('icons');
 	if (!iconTheme) iconTheme = 'human';
 
+	await fetchFaviconPreference();
 	await fetchHourFormat();
 	await buildChoices();
 	await buildCustomChoice();

@@ -67,6 +67,7 @@ async function init() {
 		}
 	});
 	document.addEventListener('visibilitychange', _ => {setupClock();updateTabs()});
+	await fetchFaviconPreference();
 	await fetchHourFormat();
 	var search = document.getElementById('search');
 	search.addEventListener('input', _ => {

@@ -158,22 +158,32 @@
 				<option value="system">System</option>
 			</select></div>
 		</div>
-		<div class="input-container flex">
-			<div>
-				<h4>Snoozz Notifications</h4>
-				<p>Choose to see browser notifcations for tabs and windows waking up.</p>
+			<div class="input-container flex">
+				<div>
+					<h4>Snoozz Notifications</h4>
+					<p>Choose to see browser notifcations for tabs and windows waking up.</p>
+				</div>
+				<div class="select-wrapper"><select class="direct" id="notifications">
+					<option value="sound">Yes, with sound</option>
+					<option value="on" selected>Yes</option>
+					<option value="off">No</option>
+				</select></div>
 			</div>
-			<div class="select-wrapper"><select class="direct" id="notifications">
-				<option value="sound">Yes, with sound</option>
-				<option value="on" selected>Yes</option>
-				<option value="off">No</option>
-			</select></div>
-		</div>
-		<div class="input-container flex">
-			<div>
-				<h4>Show badge on Snoozz icon</h4>
-				<p>Choose if you want to see the number of snoozzed tabs<br> on top of the extension icon.</p>
+			<div class="input-container flex">
+				<div>
+					<h4>Fetch Website Icons</h4>
+					<p>Use DuckDuckGo's favicon service to display website icons in Snoozz views.</p>
+				</div>
+				<div class="select-wrapper"><select class="direct" id="fetchFavicons">
+					<option value="on" selected>Yes</option>
+					<option value="off">No</option>
+				</select></div>
 			</div>
+			<div class="input-container flex">
+				<div>
+					<h4>Show badge on Snoozz icon</h4>
+					<p>Choose if you want to see the number of snoozzed tabs<br> on top of the extension icon.</p>
+				</div>
 			<div class="select-wrapper"><select class="direct" id="badge">
 				<option value="disabled">None</option>
 				<option value="today" selected>Waking Up Today</option>

@@ -14,3 +14,5 @@ The extension requires the following permissions:
 This fork does not collect or transmit click analytics or usage telemetry.
 
 Your snoozed URLs and tab/window metadata are stored locally in your browser extension storage and are not sent to Snoozz servers.
+
+When **Fetch Website Icons** is enabled, Snoozz requests favicons from DuckDuckGo's favicon endpoint (`icons.duckduckgo.com`) using the tab hostname to display site icons in the UI. You can disable this anytime in Settings by turning **Fetch Website Icons** to **No**.
