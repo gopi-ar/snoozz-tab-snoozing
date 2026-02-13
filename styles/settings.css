@@ -110,8 +110,16 @@ select:focus:hover {
 	padding: .5rem;
 	background-color: var(--bg-color);
 }
-#import_hidden {
+#import_hidden, #import_settings_hidden {
 	display: none;
+}
+.data-actions {
+	flex-wrap: wrap;
+	gap: .5rem;
+	justify-content: flex-end;
+}
+.data-actions .full-btn {
+	margin-left: 0;
 }
 
 select {
@@ -177,6 +185,193 @@ body.dark select, select:focus:hover, select:focus-visible {
 	padding: .1rem 1.5rem .1rem .5rem;
 	color: var(--color);
 }
+#time-options .flex {
+	align-items: flex-start;
+}
+.time-options-list {
+	display: flex;
+	flex-direction: column;
+	gap: .5rem;
+	margin-top: .75rem;
+}
+.time-option-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: .5rem;
+	border: 1px solid rgba(127, 127, 127, .35);
+	border-radius: .33rem;
+}
+.time-option-row.is-hidden-preset {
+	opacity: .65;
+	background-color: rgba(127, 127, 127, .08);
+}
+.time-option-main {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+.time-option-title {
+	width: 11.5rem;
+	font-weight: 600;
+}
+.time-option-title input {
+	width: 12rem;
+	padding: .25rem .35rem;
+	background-color: inherit;
+	color: var(--color);
+	border: 1px solid rgba(127, 127, 127, .45);
+}
+.time-option-controls {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	flex-wrap: wrap;
+}
+.time-option-controls input.minutes {
+	width: 5rem;
+	padding: .25rem .35rem;
+	background-color: inherit;
+	color: var(--color);
+	border: 1px solid rgba(127, 127, 127, .45);
+}
+.time-option-controls .custom-time {
+	display: flex;
+	align-items: center;
+	gap: .35rem;
+}
+.time-option-controls .custom-time.hidden {
+	display: none;
+}
+.time-option-controls .custom-time .select-wrapper:after {
+	height: 0;
+}
+.time-option-controls .custom-time select {
+	background-color: rgba(0,0,0,.1);
+	border-radius: .25rem;
+	padding: .1rem 1.25rem .1rem .4rem;
+}
+.time-option-controls .preset-kind-group {
+	display: flex;
+	align-items: center;
+	gap: .35rem;
+}
+.time-option-controls .preset-kind-group.hidden {
+	display: none;
+}
+.order-buttons {
+	display: flex;
+	gap: .25rem;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+}
+.order-btn {
+	border: 1px solid rgba(127, 127, 127, .5);
+	background: transparent;
+	color: var(--color);
+	padding: .1rem .45rem;
+	cursor: pointer;
+	font-size: .8rem;
+}
+.order-btn:disabled {
+	opacity: .3;
+	cursor: default;
+}
+.order-btn.delete {
+	border-color: rgba(199, 21, 67, .8);
+}
+.time-options-actions {
+	margin-top: .75rem;
+	justify-content: flex-start;
+}
+.time-options-actions .full-btn {
+	margin-left: 0;
+	margin-right: .75rem;
+}
+.time-option-controls input.relative-amount {
+	width: 4.5rem;
+	padding: .25rem .35rem;
+	background-color: inherit;
+	color: var(--color);
+	border: 1px solid rgba(127, 127, 127, .45);
+}
+.time-option-controls .preset-icon-dropdown {
+	position: relative;
+}
+.time-option-controls .preset-icon-trigger {
+	display: inline-flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: .35rem;
+	width: 3.1rem;
+	height: 2rem;
+	padding: .2rem .3rem;
+	border: 1px solid rgba(127, 127, 127, .45);
+	border-radius: .25rem;
+	background: transparent;
+	color: var(--color);
+	cursor: pointer;
+}
+.time-option-controls .preset-icon-trigger:hover,
+.time-option-controls .preset-icon-dropdown.open .preset-icon-trigger {
+	border-color: #df4e76;
+}
+.time-option-controls .preset-icon-caret {
+	font-size: .75rem;
+	opacity: .75;
+}
+.time-option-controls .preset-icon-picker {
+	display: none;
+	position: absolute;
+	top: calc(100% + .25rem);
+	left: 0;
+	z-index: 20;
+	align-items: center;
+	gap: .25rem;
+	flex-wrap: wrap;
+	width: 13.5rem;
+	padding: .35rem;
+	border: 1px solid rgba(127, 127, 127, .45);
+	border-radius: .25rem;
+	background: var(--bg-color);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
+}
+.time-option-controls .preset-icon-dropdown.open .preset-icon-picker {
+	display: flex;
+}
+.time-option-controls .preset-icon-option {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.9rem;
+	height: 1.9rem;
+	padding: 0;
+	border: 1px solid rgba(127, 127, 127, .45);
+	border-radius: .25rem;
+	background: transparent;
+	cursor: pointer;
+}
+.time-option-controls .preset-icon-option:hover {
+	border-color: #df4e76;
+}
+.time-option-controls .preset-icon-option.active {
+	border-color: #df4e76;
+	background-color: rgba(223, 78, 118, .15);
+}
+.time-option-controls .preset-icon-option .preset-icon-preview {
+	width: 1.2rem;
+	height: 1.2rem;
+	object-fit: contain;
+	opacity: .95;
+	pointer-events: none;
+}
+.time-option-controls .preset-icon-preview.selected {
+	width: 1.2rem;
+	height: 1.2rem;
+	object-fit: contain;
+	opacity: .95;
+}
 #right-click.show .choice-list {
 	padding-top: 1em;
 	transition-delay: 0s;
@@ -236,7 +431,7 @@ code {
 	padding: .1em .2em;
 	user-select: none;
 }
-.copied, .import-success, .import-fail {
+.copied, .save-success, .import-success, .import-fail {
 	position: fixed;
 	right: 1em;
 	font-size: 1.25em;
@@ -247,7 +442,7 @@ code {
 	background-color: var(--bg-color);
 	transition: bottom .3s ease-in-out;
 }
-.copied.toast, .import-success.toast, .import-fail.toast {
+.copied.toast, .save-success.toast, .import-success.toast, .import-fail.toast {
 	bottom: 1em;
 }
 input[type=checkbox] {

@@ -119,14 +119,23 @@
 		</div>
 		<div class="input-container flex">
 			<div>
-				<h4>Close popup automatically after</h4>
-				<p>Choose to see an animation before closing the Snoozz popup.</p>
-				<p>You may close the popup at any time. Changes will always be saved.</p>
+				<h4>Snooze Animation Duration</h4>
+				<p>Choose how long the in-popup snooze animation runs.</p>
 			</div>
 			<div class="select-wrapper"><select class="direct" id="closeDelay">
-				<option value="1">0 seconds</option>
-				<option value="1000" selected>1 second</option>
+				<option value="0" selected>Instant</option>
+				<option value="1000">1 second</option>
 				<option value="2000">2 seconds</option>
+			</select></div>
+		</div>
+		<div class="input-container flex">
+			<div>
+				<h4>Close Popup After Snoozing</h4>
+				<p>Close the extension popup immediately after a snooze action.</p>
+			</div>
+			<div class="select-wrapper"><select class="direct" id="autoClosePopup">
+				<option value="on" selected>Yes (Instant)</option>
+				<option value="off">No</option>
 			</select></div>
 		</div>
 		<div class="input-container flex">
@@ -171,6 +180,16 @@
 				<option value="all">All Snoozed Tabs</option>
 			</select></div>
 		</div>
+		<div class="input-container flex">
+			<div>
+				<h4>Enable Window Snooze</h4>
+				<p>Show the Window target in the popup. When disabled, only This Tab/Selected are available.</p>
+			</div>
+			<div class="select-wrapper"><select class="direct" id="warnWindowSnooze">
+				<option value="off" selected>No</option>
+				<option value="on">Yes</option>
+			</select></div>
+		</div>
 		<div class="input-container flex" id="right-click">
 			<div>
 				<h4>Snoozz tabs using the right-click (context) menu</h4>
@@ -185,46 +204,23 @@
 				<div><input type="checkbox" id="today-evening"><label for="today-evening"><span>This Evening</span></label></div>
 				<div><input type="checkbox" id="tom-morning"><label for="tom-morning"><span>Tomorrow Morning</span></label></div>
 				<div><input type="checkbox" id="tom-evening"><label for="tom-evening"><span>Tomorrow Evening</span></label></div>
-				<div><input type="checkbox" id="weekend"><label for="weekend">
-					<span>Weekend</span>
-					<div class="select-wrapper">
-						<select class="popup" id="popup_weekend">
-							<option value="morning">Morning</option>
-							<option value="evening">Evening</option>
-							<option value="now">Current Time</option>
-						</select>
-					</div>
-				</label></div>
-				<div><input type="checkbox" id="monday"><label for="monday">
-					<span>Next Monday</span>
-					<div class="select-wrapper">
-						<select class="popup" id="popup_monday">
-							<option value="morning">Morning</option>
-							<option value="evening">Evening</option>
-							<option value="now">Current Time</option>
-						</select>
-					</div>
-				</label></div>
-				<div><input type="checkbox" id="week"><label for="week">
-					<span>Next Week</span>
-					<div class="select-wrapper">
-						<select class="popup" id="popup_week">
-							<option value="morning">Morning</option>
-							<option value="evening">Evening</option>
-							<option value="now">Current Time</option>
-						</select>
-					</div>
-				</label></div>
-				<div><input type="checkbox" id="month"><label for="month">
-					<span>Next Month</span>
-					<div class="select-wrapper">
-						<select class="popup" id="popup_month">
-							<option value="morning">Morning</option>
-							<option value="evening">Evening</option>
-							<option value="now">Current Time</option>
-						</select>
-					</div>
-				</label></div>
+				<div><input type="checkbox" id="weekend"><label for="weekend"><span>Weekend</span></label></div>
+				<div><input type="checkbox" id="monday"><label for="monday"><span>Next Monday</span></label></div>
+				<div><input type="checkbox" id="week"><label for="week"><span>Next Week</span></label></div>
+				<div><input type="checkbox" id="month"><label for="month"><span>Next Month</span></label></div>
+			</div>
+		</div>
+		<div class="input-container" id="time-options">
+			<div class="flex">
+				<div>
+					<h4>Snooze Time Options</h4>
+					<p>Edit, reorder, hide/restore built-in presets, or add/delete custom presets using relative offsets or specific clock times.</p>
+				</div>
+			</div>
+			<div id="time-options-list" class="time-options-list"></div>
+			<div class="time-options-actions flex">
+				<div tabindex="0" id="add-preset" class="full-btn"><div>Add Preset</div></div>
+				<div tabindex="0" id="reset-presets" class="full-btn"><div>Reset Presets</div></div>
 			</div>
 		</div>
 		<div class="input-container flex" id="shortcut">
@@ -296,26 +292,18 @@
 		</div>
 		<div class="input-container flex">
 			<div>
-				<h4>Help make Snoozz better</h4>
-				<p>Snoozz collects anonymous click data in the popup.</p>
-				<p>All data collected is publicly available.</p>
-			</div>
-			<div class="select-wrapper"><select class="direct" id="polling">
-				<option value="on" selected>Sure</option>
-				<option value="off">No I hate progress</option>
-			</select></div>
-		</div>
-		<div class="input-container flex">
-			<div>
 				<h4>Manage Snoozz Data</h4>
-				<p>Import or Export tabs from this device.</p>
+				<p>Import or Export tabs and settings from this device.</p>
 				<p>No data will be deleted when you peform this action.</p>
 				<p>Any duplicate tabs will be intelligently combined with your existing data.</p>
 			</div>
-			<div class="flex">
+			<div class="flex data-actions">
 				<input type="file" accept="text/plain" id="import_hidden">
+				<input type="file" accept=".json,application/json,text/plain" id="import_settings_hidden">
 				<div tabindex="0" id="import" class="full-btn"><div>Import</div></div>
 				<div tabindex="0" id="export" class="full-btn"><div>Export</div></div>
+				<div tabindex="0" id="import-settings" class="full-btn"><div>Import Settings</div></div>
+				<div tabindex="0" id="export-settings" class="full-btn"><div>Export Settings</div></div>
 			</div>
 		</div>
 		<div class="reset-container center">
@@ -332,12 +320,12 @@
 			<span><a target='_blank' href="https://github.com/rohanb10/snoozz-tab-snoozing/blob/master/LICENSE">license</a></span>
 		</div>
 		<div class="flex me">
-			<span><span class="fake-emoji">&nbsp;</span>Developed by <a target='blank' href="https://rohan.xyz">rohan</a></span>
+			<span><span class="fake-emoji">&nbsp;</span>Based on original work by <a target='blank' href="https://rohan.xyz">rohan</a></span>
 			<span>Built with <span class="emoji"></span> in Mumbai</span>
-			<span><a target="_blank" href="https://www.buymeacoffee.com/rohanb10">Donate</a> to Snoozz<span class="fake-emoji">&nbsp;</span></span>
 		</div>
 	</div>
 	<div class="copied">Copied to clipboard</div>
+	<div class="save-success">Settings saved</div>
 	<div class="import-success">Succesfully imported tabs from <span></span>.</div>
 	<div class="import-fail">Unable to import tabs from this file.<br>Please select another one.</div>
 	<script type="text/javascript" src="../scripts/dayjs.min.js"></script>
